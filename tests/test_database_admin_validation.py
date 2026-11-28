@@ -1885,7 +1885,7 @@ def test_a_masked_document_beyond_four_times_max_bytes_is_not_built(
     """Tokens shorter than their marker would multiply the source about 4.6 times.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Fails the test if the blank XML declarations are built.
         source: Draft whose masked document would exceed the budget.
     """
     _forbid(monkeypatch, "_blank_xml_declarations")
@@ -2289,7 +2289,8 @@ def test_validation_caps_the_attributes_of_one_element_before_the_schema_walk(
     Args:
         admin_client: Client signed in as a superuser that posts drafts to the
         validation endpoint.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Fails the test if the compiled registry or the static catalog is
+            loaded.
         attributes: Number of attributes on the element.
     """
     _forbid(monkeypatch, "_get_compiled_registry", "_get_static_validation_catalog")
@@ -2375,7 +2376,7 @@ def test_validation_caps_namespaces_before_the_schema_walk(
     Args:
         admin_client: Client signed in as a superuser that posts drafts to the
         validation endpoint.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Fails the test if the compiled registry is loaded.
         source: Draft that declares too many namespaces.
         message: Diagnostic message the validation is expected to report.
     """

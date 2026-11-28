@@ -141,7 +141,7 @@ def test_validation_builds_one_error_however_many_violations_there_are(
     of attributes on its element, so rejecting 300 such elements took seconds.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Wraps the schema error constructor with a counter.
     """
     import xmlschema
 

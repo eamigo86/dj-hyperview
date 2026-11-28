@@ -186,7 +186,7 @@ def test_fresh_process_checks_never_import_optional_redis_or_start_network(
 
     Args:
         enabled: Whether REALTIME is enabled in the settings that the process loads.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Removes PYTHONPATH from the environment of the child process.
     """
     monkeypatch.delenv("PYTHONPATH", raising=False)
     source_root = Path(__file__).resolve().parents[1] / "src"

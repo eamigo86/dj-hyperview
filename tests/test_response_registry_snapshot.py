@@ -57,7 +57,7 @@ def snapshots(
 
     Args:
         extra_schema: Path of the extra schema that the settings load.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Wraps the registry state lookup with a recorder of its calls.
 
     Yields:
         The extra schemas of each registry-state guard that ran.
@@ -234,7 +234,8 @@ def test_assigned_content_rechecks_limits_changed_before_commit(
 
     Args:
         snapshots: Registry-state guards that ran after the settings were ready.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Wraps the content validation so the limits change right after it
+            runs.
     """
     from dj_hyperview import http
 
@@ -412,7 +413,8 @@ def test_settings_that_change_while_content_validates_are_checked_at_commit(
     Args:
         snapshots: Registry-state guards that ran after the settings were ready.
         extra_schema: Path of the extra schema that the settings load.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Wraps the content validation so the settings switch to a strict
+            schema after it runs.
     """
     from dj_hyperview import http
 
@@ -450,7 +452,8 @@ def test_settings_that_change_while_a_template_renders_are_checked_at_commit(
     Args:
         snapshots: Registry-state guards that ran after the settings were ready.
         extra_schema: Path of the extra schema that the settings load.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Wraps the template rendering so the settings switch to a strict
+            schema after it runs.
     """
     original = HyperviewTemplateResponse._rendered_result
     strict = extra_schema.with_name("strict.xsd")

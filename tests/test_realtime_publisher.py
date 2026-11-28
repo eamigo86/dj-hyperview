@@ -40,7 +40,7 @@ def clock(monkeypatch: pytest.MonkeyPatch) -> FakeClock:
     """Replace the clock of the publisher with a fake one that tests move by hand.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the time source of the publisher with the fake clock.
 
     Returns:
         A fake clock that the publisher reads instead of the real one.
@@ -56,7 +56,8 @@ def test_one_worker_bounds_actual_caller_wait_and_does_not_retry(
     """One worker bounds actual caller wait and does not retry.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the send function with one that blocks and records
+            deadlines.
         caplog: Captures the log records of the publisher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
@@ -103,7 +104,7 @@ def test_queue32_rejects_overflow_and_expired_queued_job_never_sends(
     """A queue of 32 rejects overflow, and an expired queued job never sends.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the send function with one that blocks until released.
         caplog: Captures the log records of the publisher.
     """
     module = publisher()
@@ -146,7 +147,7 @@ def test_worker_failure_is_contained_and_next_hint_progresses(
     """Worker failure is contained and next hint progresses.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the send function with one that fails on its first call.
         caplog: Captures the log records of the publisher.
     """
     module = publisher()
@@ -175,7 +176,7 @@ def test_dispatcher_singleton_and_child_reset_do_not_reuse_parent_worker(
     """Dispatcher singleton and child reset do not reuse parent worker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Unused; the test patches nothing itself.
     """
     module = publisher()
     module._after_fork()
@@ -201,7 +202,8 @@ def fake_clients(
     """Replace redis-py with recording clients and return the constructed ones.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the Redis client factory of the publisher with the fake
+            client.
         module: Publisher module under test.
         fail: Tells whether sending through a configuration fails.
 
@@ -248,7 +250,7 @@ def test_pipeline_checks_expiry_and_discards_client_without_sending(
     """Pipeline checks expiry and discards client without sending.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
     """
     import pytest
 
@@ -267,7 +269,7 @@ def test_worker_reuses_one_pipelined_client_and_closes_it_on_stop(
     """Worker reuses one pipelined client and closes it on stop.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
     """
     module = publisher()
     made = fake_clients(monkeypatch, module)
@@ -290,7 +292,7 @@ def test_idle_connection_is_replaced_before_use(
     """Idle connection is replaced before use.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -312,7 +314,8 @@ def test_failure_discards_the_client_and_the_next_hint_reconnects(
     """Failure discards the client and the next hint reconnects.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose first send fails and the next
+            succeeds.
     """
     module = publisher()
     outcomes = iter([True, False])
@@ -334,7 +337,7 @@ def test_forked_child_neither_inherits_nor_closes_the_parent_client(
     """Forked child neither inherits nor closes the parent client.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
     """
     module = publisher()
     made = fake_clients(monkeypatch, module)
@@ -361,7 +364,7 @@ def test_breaker_opens_after_consecutive_failures_and_fails_fast(
     """Breaker opens after consecutive failures and fails fast.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails.
         caplog: Captures the log records of the publisher.
     """
     module = publisher()
@@ -388,7 +391,8 @@ def test_breaker_half_opens_after_cooldown_and_closes_on_success(
     """Breaker half-opens after the cooldown and closes on success.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients that fail while the broker is marked
+            down.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -418,7 +422,8 @@ def test_breaker_state_is_per_configuration(monkeypatch: pytest.MonkeyPatch) -> 
     """Breaker state is per configuration.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients that fail only for the unreachable
+            configuration.
     """
     module = publisher()
     made = fake_clients(
@@ -443,7 +448,7 @@ def test_jobs_queued_before_the_breaker_opened_do_not_connect(
     """Jobs queued before the breaker opened do not connect.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
     """
     module = publisher()
     made = fake_clients(monkeypatch, module)
@@ -465,7 +470,7 @@ def test_stopped_dispatcher_and_changed_pid_do_not_reuse_worker(
     """Stopped dispatcher and changed PID do not reuse worker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Sets the recorded process id of the publisher to an impossible one.
     """
     module = publisher()
     first = module._get_dispatcher()
@@ -491,7 +496,8 @@ def test_a_base_exception_in_the_client_does_not_strand_later_hints(
     """A gevent Timeout is a BaseException: it ends the worker, so a new one starts.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the send function with one that raises a base exception on
+            its first call.
     """
     module = publisher()
 
@@ -531,7 +537,8 @@ def test_a_worker_ended_by_a_base_exception_still_closes_every_client(
     """A worker ended by a base exception still closes every client.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients and makes one execute call raise a
+            base exception.
     """
     module = publisher()
 
@@ -559,7 +566,8 @@ def test_a_client_that_raises_a_base_exception_when_closed_does_not_leak_the_res
     """A client that raises a base exception when closed does not leak the rest.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients, records thread exceptions and
+            makes one close raise a base exception.
     """
     module = publisher()
 
@@ -599,7 +607,8 @@ def test_callers_queued_behind_a_worker_that_dies_return_at_once(
     """Callers queued behind a worker that dies return at once.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients and makes their execute call block,
+            then raise a base exception.
     """
     module = publisher()
 
@@ -651,7 +660,8 @@ def test_callers_are_released_even_when_closing_a_client_ends_the_cleanup(
     """A BaseException from close() must not skip releasing the queued callers.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients and makes one close raise and one
+            execute block, then raise.
     """
     module = publisher()
 
@@ -714,7 +724,7 @@ def test_a_dispatcher_that_stops_while_a_job_is_queued_returns_at_once(
     """The worker may stop between the check on entry and the put: nobody serves it.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the queue put with one that stops the dispatcher.
     """
     module = publisher()
     dispatcher = module._Dispatcher()
@@ -754,7 +764,7 @@ def test_circuit_open_is_logged_once_per_cooldown_window(
     """Circuit open is logged once per cooldown window.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails.
         caplog: Captures the log records of the publisher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
@@ -789,7 +799,8 @@ def test_failures_must_be_consecutive_to_open_the_breaker(
     """Failures must be consecutive to open the breaker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose sends fail twice and then
+            succeed, repeatedly.
         caplog: Captures the log records of the publisher.
     """
     module = publisher()
@@ -812,7 +823,7 @@ def test_a_client_that_cannot_be_built_counts_toward_the_breaker(
     """A client that cannot be built counts toward the breaker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the client factory with one that raises a value error.
         caplog: Captures the log records of the publisher.
     """
     module = publisher()
@@ -843,7 +854,7 @@ def test_a_connection_is_replaced_after_its_maximum_age_despite_traffic(
     """A busy connection is never idle, yet DNS must be resolved again some day.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
     """
     module = publisher()
     made = fake_clients(monkeypatch, module)
@@ -898,7 +909,7 @@ def test_a_job_closes_the_clients_of_configurations_never_used_again(
     """A job closes the clients of configurations never used again.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
         age: Name of the module limit that is exceeded.
     """
@@ -928,7 +939,7 @@ def test_a_busy_configuration_keeps_its_client_while_an_idle_one_goes(
     """A busy configuration keeps its client while an idle one goes.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients in the publisher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -955,7 +966,8 @@ def test_an_idle_worker_closes_expired_clients_without_any_job(
     """An idle worker closes expired clients without any job.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients, shortens the idle period and slows
+            the expiry sweep.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -991,7 +1003,8 @@ def test_the_worker_waits_on_the_queue_with_a_timeout_instead_of_spinning(
     """The worker waits on the queue with a timeout instead of spinning.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the queue class with a spy that records each wait, and
+            installs the fake clients.
     """
     module = publisher()
     waits = []
@@ -1021,7 +1034,8 @@ def test_a_sweep_keeps_the_breaker_state_of_a_failing_configuration(
     """A sweep keeps the breaker state of a failing configuration.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients that fail only for the unreachable
+            configuration.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1056,7 +1070,8 @@ def count_expiries(monkeypatch: pytest.MonkeyPatch, module: ModuleType) -> list[
     """Record each target that a sweep or a send looks at.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the expiry check with one that records each target it
+            walks.
         module: Publisher module under test.
 
     Returns:
@@ -1079,7 +1094,7 @@ def test_a_failed_attempt_counts_as_the_last_use_of_a_target(
     """A failed attempt counts as the last use of a target.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1099,7 +1114,8 @@ def test_a_burst_of_failing_configurations_costs_work_linear_in_their_number(
     """A burst of failing configurations costs work linear in their number.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails and records each
+            expiry check.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1122,7 +1138,8 @@ def test_failed_configurations_are_forgotten_after_the_idle_period(
     """Failed configurations are forgotten after the idle period.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients that fail for every configuration but
+            the first.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1155,7 +1172,8 @@ def test_jobs_sweep_at_most_once_per_idle_period(
     """Jobs sweep at most once per idle period.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis clients and counts the sweeps of the
+            dispatcher.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1184,7 +1202,7 @@ def test_failures_older_than_the_idle_period_do_not_count_toward_the_breaker(
     """Failures older than the idle period do not count toward the breaker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1211,7 +1229,7 @@ def test_a_sustained_outage_costs_one_attempt_per_cooldown(
     """A sustained outage costs one attempt per cooldown.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs fake Redis clients whose every send fails.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()
@@ -1236,7 +1254,8 @@ def test_a_sweep_never_forgets_a_target_whose_breaker_is_open(
     """A sweep never forgets a target whose breaker is open.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lengthens the cooldown and installs fake Redis clients whose every
+            send fails.
         clock: Fake clock that replaces the monotonic clock of the publisher.
     """
     module = publisher()

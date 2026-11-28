@@ -332,7 +332,7 @@ def test_cleanup_failure_is_bounded_redacted_and_does_not_skip_owner(
 
     Args:
         timeout: Whether the cleanup hangs instead of failing.
-        caplog: Captures the log records emitted by this test.
+        caplog: Captures the warning the response logs when its cleanup fails.
     """
 
     async def run() -> None:

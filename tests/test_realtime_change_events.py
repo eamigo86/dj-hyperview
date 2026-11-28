@@ -81,7 +81,7 @@ def test_invalid_mutation_never_schedules_or_reflects_content(
 
     Args:
         mutation: Mutation identifier that the capture receives.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the commit hook with a recorder of scheduled callbacks.
     """
     event = change()
     event["data"]["mutation_id"] = mutation
@@ -191,7 +191,7 @@ def test_v2_nested_values_are_captured_before_alias_commit_and_rollback(
     """The v2 nested values are captured before the alias commit and the rollback.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the dispatch function with a recorder of its calls.
     """
     module = importlib.import_module("dj_hyperview.realtime._broker")
     calls = []

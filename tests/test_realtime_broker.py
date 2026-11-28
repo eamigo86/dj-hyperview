@@ -41,7 +41,7 @@ def test_config_accepts_dns_tls_unix_and_never_connects(
 
     Args:
         url: Redis URL given to the broker.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the import hook with one that fails on any Redis import.
     """
     imports = []
     original = __import__
@@ -111,7 +111,7 @@ def test_capture_event_topics_alias_before_single_on_commit(
     """Capture event topics alias before single on commit.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the dispatch function with a recorder of its calls.
     """
     broker = broker_api()("redis://localhost/0", "test-app")
     module = importlib.import_module("dj_hyperview.realtime._broker")
@@ -143,7 +143,7 @@ def test_rollback_has_no_publication_and_failure_does_not_change_commit(
     """Rollback has no publication and failure does not change commit.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes the dispatch function raise a runtime error.
         caplog: Captures the log records of the commit hook.
     """
     broker = broker_api()("redis://localhost/0", "test-app")
@@ -178,7 +178,7 @@ def test_bad_topics_fail_before_scheduling(
 
     Args:
         topics: Topics given to the capture.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the commit hook with a recorder of scheduled callbacks.
     """
     calls = []
     monkeypatch.setattr(transaction, "on_commit", lambda *a, **k: calls.append(a))
@@ -213,7 +213,7 @@ def test_bad_envelope_never_schedules(monkeypatch: pytest.MonkeyPatch) -> None:
     """Bad envelope never schedules.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the commit hook with a recorder of scheduled callbacks.
     """
     calls = []
     monkeypatch.setattr(transaction, "on_commit", lambda *a, **k: calls.append(a))
@@ -235,7 +235,7 @@ def test_fresh_process_import_and_construction_need_no_redis_or_worker(
     """Fresh process import and construction need no Redis or worker.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Removes PYTHONPATH from the environment of the child process.
     """
     import subprocess
     import sys

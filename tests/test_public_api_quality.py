@@ -196,7 +196,7 @@ def test_undocumented_exports_are_found_through_private_bases(
 
     Args:
         tmp_path: Temporary directory for the files this test writes.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Adds the temporary directory to the import path.
     """
     (tmp_path / "walk_sample.py").write_text(
         "from dataclasses import dataclass\n"

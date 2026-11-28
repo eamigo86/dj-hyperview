@@ -87,7 +87,8 @@ def port(monkeypatch: pytest.MonkeyPatch) -> tuple[RedisBroker, PubSub, Client]:
     """Patch the broker with a fake client and return the broker with its fakes.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the async client factory of the subscription module with
+            one that returns the fake client.
 
     Returns:
         The broker, the fake pub/sub connection and the fake client.
@@ -137,7 +138,7 @@ async def open_one(
     """Open one subscription and answer its acknowledgement.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Passed on to the port helper, which installs the fake Redis client.
 
     Returns:
         The open subscription, the fake pub/sub connection and the fake client.
@@ -155,7 +156,7 @@ def test_waits_every_real_ack_and_coalesces_interleaved_data_before_initial_resy
     """Subscribing waits for every real ACK and coalesces data before the first resync.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
     """
 
     async def run() -> None:
@@ -187,7 +188,7 @@ def test_ack_timeout_and_cancellation_close_owned_clients(
     """ACK timeout and cancellation close owned clients.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Shortens the setup timeout and installs the fake Redis client.
     """
 
     async def run() -> None:
@@ -217,7 +218,7 @@ def test_setup_closes_clients_but_never_converts_process_exit_signals(
     """Setup closes clients but never converts process exit signals.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
         signal: Process exit signal the setup raises.
     """
 
@@ -237,7 +238,7 @@ def test_queue32_overflow_retains_one_resync_and_heartbeat_timeout_does_not_clos
     """A queue of 32 keeps one resync on overflow, and a heartbeat timeout stays open.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
     """
 
     async def run() -> None:
@@ -278,7 +279,7 @@ def test_malformed_redis_payload_closes_without_emitting_or_reconnect(
     """Malformed Redis payload closes without emitting or reconnect.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
         payload: Message body, or None for a valid invalidate event.
         caplog: Captures the log records of the subscription.
     """
@@ -302,7 +303,7 @@ def test_disconnect_closes_and_drops_queued_hints_without_reconnecting(
     """Disconnect closes and drops queued hints without reconnecting.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
     """
 
     async def run() -> None:
@@ -327,7 +328,7 @@ def test_ack_for_foreign_channel_never_admits(monkeypatch: pytest.MonkeyPatch) -
     """ACK for foreign channel never admits.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
     """
 
     async def run() -> None:
@@ -353,7 +354,7 @@ def test_wrong_ack_kind_or_count_refuses_admission(
     """Wrong ACK kind or count refuses admission.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
         kind: Type of the acknowledgement.
         count: Number of subscriptions the acknowledgement reports.
     """
@@ -380,7 +381,8 @@ def test_construction_failure_keeps_bounded_cleanup(
     """Construction failure keeps bounded cleanup.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes the client factory or the pubsub constructor raise a runtime
+            error.
         factory: Name of the factory that fails.
     """
 
@@ -414,7 +416,8 @@ def test_pubsub_cleanup_error_or_timeout_still_closes_client(
     """A pub/sub cleanup error or timeout still closes the client.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Shortens the close timeout and makes closing the pubsub fail or
+            hang.
         timeout: Seconds to wait for a message, or None.
         caplog: Captures the log records of the subscription.
     """
@@ -445,7 +448,7 @@ def test_post_ack_unexpected_protocol_message_closes_pending_read(
     """An unexpected protocol message after the ACK closes the pending read.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Installs the fake Redis client through the port helper.
     """
 
     async def run() -> None:
@@ -470,7 +473,8 @@ def test_double_cancel_during_setup_waits_for_owned_client_cleanup(
     """Double cancel during setup waits for owned client cleanup.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the close methods of the pubsub and the client with
+            recorders, one of them blocking.
     """
 
     async def run() -> None:
@@ -516,7 +520,7 @@ def test_repeated_setup_cancellation_does_not_renew_cleanup_budget(
     """Repeated setup cancellation does not renew cleanup budget.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Shortens the close timeout and makes closing the pubsub hang.
     """
 
     async def run() -> None:
