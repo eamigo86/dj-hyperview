@@ -88,7 +88,10 @@ Tools enforce only part of that contract.
   - a heading other than the exact Google spelling, and an empty section;
   - an unannotated parameter or return on any function, nested ones included;
   - a type written in `Args:` as `name (type):` or at the start of `Returns:` or
-    `Yields:`.
+    `Yields:`;
+  - an `Args:` entry whose whole description is one of the placeholders listed in
+    `PLACEHOLDER_ARGS` (the generic `monkeypatch`, `settings` and `caplog` texts),
+    which say nothing about the test: write what the test patches, overrides or reads.
 
   It reads source and never imports it. It skips overloads and property setters and
   deleters, and it cannot follow a bare re-raise or a raise of a variable, so review

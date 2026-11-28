@@ -654,7 +654,8 @@ def test_bundled_registry_compiles_under_a_percent_escaped_package_root(
 
     Args:
         tmp_path: Temporary directory for the schema files this test writes.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Points the bundled schema root at a copy under a percent-escaped
+            directory.
         registered: Whether the registry overlay is compiled instead of the plain entry
             point.
     """

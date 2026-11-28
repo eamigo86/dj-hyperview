@@ -85,7 +85,7 @@ def test_detector_treats_an_unparseable_accept_header_as_not_hyperview(
     """Detector treats an unparseable Accept header as not Hyperview.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes the request accepts method raise a header parse error.
     """
     request = RequestFactory().get(
         "/screen", headers={"Accept": "application/vnd.hyperview+xml"}

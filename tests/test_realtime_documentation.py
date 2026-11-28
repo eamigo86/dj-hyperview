@@ -69,7 +69,7 @@ def test_documented_asgi_entry_streams_and_releases_through_real_django(
     """Documented ASGI entry streams and releases through real Django.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Sets the Django settings module for the documented ASGI entry.
     """
     monkeypatch.setenv("DJANGO_SETTINGS_MODULE", "tests.settings")
 
@@ -161,7 +161,7 @@ def test_documented_publication_uses_selected_commit_and_never_rollback(
     """Documented publication uses selected commit and never rollback.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the dispatch function with a recorder of its calls.
     """
     namespace, calls = {}, []
     exec(compile(example("publication", "python"), str(GUIDE), "exec"), namespace)
@@ -347,7 +347,7 @@ def test_documented_wire_examples_capture_exact_negotiated_or_legacy_event(
     """Documented envelopes use public after-commit capture, not invented APIs.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Replaces the dispatch function with a recorder of its calls.
         version: Version of the invalidation payload.
     """
     calls = []

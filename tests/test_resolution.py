@@ -278,7 +278,7 @@ def test_filesystem_symlink_rejection_redacts_exception_chain(
 
     Args:
         tmp_path: Temporary directory that holds the template roots.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes reading file bytes fail the test.
     """
     root = tmp_path / "private-root"
     outside = tmp_path / "private-outside"
@@ -322,7 +322,7 @@ def test_filesystem_source_redacts_path_resolution_errors(
 
     Args:
         tmp_path: Temporary directory that holds the template roots.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes path resolution raise an OS error.
     """
     root = tmp_path / "root"
     root.mkdir()
@@ -350,7 +350,7 @@ def test_filesystem_source_redacts_file_read_errors(
 
     Args:
         tmp_path: Temporary directory that holds the template roots.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes reading file bytes raise a permission error.
     """
     path = tmp_path / "screen.xml"
     path.write_text("<view />", encoding="utf-8")

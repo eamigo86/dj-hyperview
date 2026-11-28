@@ -243,7 +243,7 @@ def test_unusable_settings_are_one_warning_without_a_traceback(
     Args:
         admin_client: Client signed in as a superuser that uses the template admin.
         tmp_path: Temporary directory that holds the conflicting schema files.
-        caplog: Captures the log records emitted by this test.
+        caplog: Captures the warning the admin logs for the unusable settings.
         page: Admin page under test: changelist, add or change.
     """
     module, model = _admin_types()
@@ -279,7 +279,7 @@ def test_a_failing_permission_callback_is_still_an_error_with_its_traceback(
 
     Args:
         admin_client: Client signed in as a superuser that uses the template admin.
-        caplog: Captures the log records emitted by this test.
+        caplog: Captures the error the admin logs when the permission callback raises.
     """
     module, _ = _admin_types()
     prefix = "admin:dj_hyperview_database_hyperviewtemplate_"
@@ -339,7 +339,7 @@ def test_catalog_endpoint_hides_the_cause_when_a_schema_changes_after_startup(
 
     Args:
         admin_client: Client signed in as a superuser that uses the template admin.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Makes the catalog lookup raise a schema validation error.
     """
     from dj_hyperview.exceptions import TemplateValidationError
 

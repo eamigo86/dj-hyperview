@@ -246,7 +246,7 @@ def test_a_republish_that_outgrows_the_budget_drops_the_old_entry(
     """A republish that outgrows the budget drops the old entry.
 
     Args:
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lowers the compiled cache character budget to three templates.
     """
     monkeypatch.setattr(ResolverLoader, "_COMPILED_MAX_CHARS", 3 * len(text("a")))
     source = Source({"screen.xml": text("a")})
@@ -336,7 +336,7 @@ def test_the_entry_count_is_bounded_and_the_oldest_use_leaves_first(
 
     Args:
         counts: Counters of the Django compiles and of the source validations.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lowers the compiled cache entry limit to two.
     """
     monkeypatch.setattr(ResolverLoader, "_COMPILED_MAX_ENTRIES", 2)
     engine = engine_for(Source({f"{n}.xml": text(n) for n in "abc"}))
@@ -358,7 +358,7 @@ def test_the_total_source_size_is_bounded(
 
     Args:
         counts: Counters of the Django compiles and of the source validations.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lowers the compiled cache character budget to two templates.
     """
     size = len(text("a"))
     monkeypatch.setattr(ResolverLoader, "_COMPILED_MAX_CHARS", 2 * size)
@@ -380,7 +380,7 @@ def test_a_source_larger_than_the_whole_budget_is_never_cached_and_evicts_nothin
 
     Args:
         counts: Counters of the Django compiles and of the source validations.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lowers the compiled cache character budget to two small templates.
     """
     monkeypatch.setattr(ResolverLoader, "_COMPILED_MAX_CHARS", 2 * len(text("a")))
     engine = engine_for(
@@ -650,7 +650,7 @@ def test_threads_that_hit_evict_and_replace_keep_the_accounting_exact(
 
     Args:
         fast_thread_switching: Makes the interpreter switch threads often for this test.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Lowers the compiled cache entry limit and character budget.
     """
     budget = 3 * len(text("")) + 150
     monkeypatch.setattr(ResolverLoader, "_COMPILED_MAX_ENTRIES", 3)

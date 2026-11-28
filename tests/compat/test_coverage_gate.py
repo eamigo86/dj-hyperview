@@ -133,7 +133,8 @@ def test_independent_gate_never_runs_after_a_failed_phase(
 
     Args:
         tmp_path: Temporary directory for this test.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Runs in the temporary directory, fakes each test run exit code and
+            fails if the independent gate is reached.
         codes: Exit codes returned by the successive test phases.
     """
     monkeypatch.chdir(tmp_path)
@@ -162,7 +163,8 @@ def test_runner_checks_only_the_report_written_after_both_successful_phases(
 
     Args:
         tmp_path: Temporary directory for this test.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Runs in the temporary directory and replaces the test runner with a
+            recorder.
         create_report: Whether the second phase writes a fresh report.
     """
     monkeypatch.chdir(tmp_path)
@@ -200,7 +202,8 @@ def test_report_reset_failure_stops_before_executing_tests(
 
     Args:
         tmp_path: Temporary directory for this test.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Runs in the temporary directory and fails if the test runner
+            starts.
     """
     monkeypatch.chdir(tmp_path)
     (tmp_path / "coverage.xml").mkdir()
@@ -221,7 +224,8 @@ def test_successful_phases_do_not_accept_a_failing_individual_dimension(
 
     Args:
         tmp_path: Temporary directory for this test.
-        monkeypatch: Patches the code under test for this test.
+        monkeypatch: Runs in the temporary directory and replaces the test runner with
+            one that writes a failing report.
         dimension: Coverage dimension, lines or branches, that falls below its
             threshold.
     """
