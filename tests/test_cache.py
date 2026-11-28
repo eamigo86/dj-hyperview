@@ -1,5 +1,6 @@
 """The template cache contract: keys, entries, namespaces, expiry and failures."""
 
+from collections.abc import Iterator
 from threading import Thread
 from unittest.mock import patch
 
@@ -21,6 +22,23 @@ LOCMEM_CACHES = {
         "LOCATION": "screens-cache-contract",
     },
 }
+
+
+@pytest.fixture(autouse=True)
+def _empty_locmem_caches() -> Iterator[None]:
+    """Leave the process-wide local-memory caches of this module empty.
+
+    A local-memory cache is shared by every test that names its location, and
+    override_settings does not clear it, so a test that stores a corrupt payload
+    would otherwise answer a later test that reads the same key.
+
+    Yields:
+        Nothing; the module caches are configured during the test and emptied after it.
+    """
+    with override_settings(CACHES=LOCMEM_CACHES):
+        yield
+        for alias in LOCMEM_CACHES:
+            caches[alias].clear()
 
 
 def resolved(content: str = "", *, revision: str = "r1") -> ResolvedTemplate:

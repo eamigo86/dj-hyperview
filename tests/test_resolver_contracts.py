@@ -2,9 +2,11 @@
 
 import json
 import logging
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 import pytest
+from django.core.cache import caches
 from django.test import override_settings
 
 from dj_hyperview.cache import TemplateCache
@@ -20,6 +22,23 @@ LOCMEM_CACHES = {
     }
 }
 SECRET_NAME = "secret-screen.xml"
+
+
+@pytest.fixture(autouse=True)
+def _empty_locmem_caches() -> Iterator[None]:
+    """Leave the process-wide local-memory caches of this module empty.
+
+    A local-memory cache is shared by every test that names its location, and
+    override_settings does not clear it, so a test that stores a corrupt payload
+    would otherwise answer a later test that reads the same key.
+
+    Yields:
+        Nothing; the module caches are configured during the test and emptied after it.
+    """
+    with override_settings(CACHES=LOCMEM_CACHES):
+        yield
+        for alias in LOCMEM_CACHES:
+            caches[alias].clear()
 
 
 class Source:
