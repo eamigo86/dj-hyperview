@@ -41,3 +41,23 @@ def test_guide_shell_keeps_the_screen_inside_the_safe_area() -> None:
     guide = GUIDE.read_text(encoding="utf-8")
 
     assert "<SafeAreaView style={{ flex: 1 }}>" in guide
+
+
+def test_guide_records_the_android_emulator_run() -> None:
+    """The guide states the Android emulator result and the commands that run it."""
+    guide = GUIDE.read_text(encoding="utf-8")
+
+    assert "Android emulator (API 35," in guide
+    assert "corepack yarn expo start --go --android" in guide
+    assert "corepack yarn expo run:android" in guide
+    assert "physical device has not been tried" in guide
+    assert "the Android emulator have not been tried" not in guide
+
+
+def test_guide_names_the_android_emulator_host_and_django_allowed_hosts() -> None:
+    """The guide tells Android users to allow the emulator host in Django."""
+    guide = GUIDE.read_text(encoding="utf-8")
+
+    assert "EXPO_PUBLIC_API_URL=http://10.0.2.2:8000/hyperview/home/" in guide
+    assert 'ALLOWED_HOSTS = ["10.0.2.2"]' in guide
+    assert "JDK 17" in guide

@@ -10,8 +10,11 @@ This guide uses the matrix that HyperTodo 1.3.3 runs in CI (typecheck, Jest and
 Expo Doctor). Every step below was run end to end on 2026-11-26 against the
 [quickstart](quickstart.md) project, in the iOS Simulator through both Expo Go
 and a native build: `tsc`, Expo Doctor (all 21 checks), the iOS and Android
-exports and the screen-to-fragment tap all worked. A physical device and the
-Android emulator have not been tried. It is an example, not a compatibility
+exports and the screen-to-fragment tap all worked. On 2026-11-28 the same steps
+were repeated on a fresh project in the Android emulator (API 35, a Pixel 9 Pro
+XL virtual device), with `10.0.2.2` in `.env`, through both Expo Go 57.0.9 and a
+native debug build: the first screen rendered and the tap reached Django. A
+physical device has not been tried. It is an example, not a compatibility
 range: HyperTodo updates its own pins independently, so read its
 `mobile/package.json` for the versions it uses today. See
 [Hyperview compatibility](hyperview-compatibility.md) for the schema the package
@@ -155,6 +158,18 @@ The URL depends on where the client runs:
 | Android Emulator | `10.0.2.2` |
 | Physical device | Development machine LAN address |
 
+For the Android emulator, set
+`EXPO_PUBLIC_API_URL=http://10.0.2.2:8000/hyperview/home/` in `.env` (use the
+port your Django server listens on). Requests then arrive with the `Host` header
+`10.0.2.2`. The bare [quickstart](quickstart.md) project never reads the host,
+so it answers as is. As soon as anything calls `request.get_host()`, as Django's
+`CommonMiddleware` does, Django rejects that host with `DisallowedHost`, whatever
+the `DEBUG` setting, until you allow it:
+
+```python
+ALLOWED_HOSTS = ["10.0.2.2"]
+```
+
 For a physical device, use the machine's reachable LAN address and configure
 Django `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` for it. Prefer binding Django to
 that single address (`runserver 192.168.1.20:8000`); bind `0.0.0.0` only on a
@@ -173,8 +188,10 @@ corepack yarn expo start --go
 
 Scan the QR code with the phone camera and open it in Expo Go. On the iOS
 Simulator, `corepack yarn expo start --go --ios` installs Expo Go and opens the
-project without a QR code. JavaScript, TypeScript, and server-rendered HXML
-changes do not require a native rebuild.
+project without a QR code; on a running Android emulator,
+`corepack yarn expo start --go --android` does the same (it replaces an older
+Expo Go with the version SDK 57 needs). JavaScript, TypeScript, and
+server-rendered HXML changes do not require a native rebuild.
 
 This flow needs no Expo account. If you sign the project, Expo Go and Expo CLI
 must use the same account; check or establish the CLI session with:
@@ -190,7 +207,11 @@ For an Expo account created through Google, finish browser authentication with
 Create a development build only when the application adds native dependencies
 or native configuration not bundled in Expo Go. For the iOS Simulator,
 `corepack yarn expo run:ios` builds and launches one; it needs Xcode and
-CocoaPods.
+CocoaPods. For the Android emulator, `corepack yarn expo run:android` builds a
+debug build (about five minutes the first time, with Gradle and Maven
+downloads); it needs JDK 17 and the Android SDK, with `ANDROID_HOME` set. The
+debug build reaches the plain-HTTP `10.0.2.2` URL without extra configuration;
+a release build was not tried.
 
 ## Troubleshoot update responses
 
