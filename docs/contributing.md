@@ -65,16 +65,16 @@ Tools enforce only part of that contract.
   `**kwargs` included, missing from an `Args` section, and so catches an empty
   `Args` section on a function that has parameters. It checks only a docstring that
   already has an `Args` section, so it never asks for one.
-- `ruff check` (ANN) rejects a function in `src/` or `tests/`, public or private, whose
-  parameters, `*args`, `**kwargs` or return are not annotated. `Any` is allowed,
-  because ANN401 is ignored.
+- `ruff check` (ANN) rejects a function in `src/`, `tests/` or `tools/`, public or
+  private, whose parameters, `*args`, `**kwargs` or return are not annotated. `Any`
+  is allowed, because ANN401 is ignored.
 - `tests/test_public_api_quality.py` rejects backticks in the docstring of every
   module, class and function under `src/dj_hyperview`, `tests` and `tools`, nested
   and private ones included, and requires a docstring on every exported name and
   on every public member it inherits, including those defined in underscore modules.
 
-- `tests/test_docstring_standards.py` parses `src/dj_hyperview` and `tests` with the
-  `ast` module, migrations excluded, and rejects:
+- `tests/test_docstring_standards.py` parses `src/dj_hyperview`, `tests` and `tools`
+  with the `ast` module, migrations excluded, and rejects:
   - a missing module docstring, underscore and package init modules included, and a
     missing docstring on a public name, an exported name or a public member;
   - an `Args:` section that omits a parameter, `*args` or `**kwargs`, lists a name
@@ -98,11 +98,9 @@ No tool checks these, so review checks them by hand:
 
 - the quality of every description.
 
-Tests follow all three rules, and Ruff and the tests above check them there.
-Tools are exempt from the docstring and annotation rules, and generated migrations
-from the docstring rules, as the Ruff configuration in `pyproject.toml` exempts
-them. Rule C still applies to every docstring in `tools/`, and the backtick test
-checks it there too.
+Tests and tools follow all three rules, and Ruff and the tests above check them
+there. Only generated migrations are exempt, from the docstring rules, as the Ruff
+configuration in `pyproject.toml` exempts them.
 
 ## Documentation contract
 
