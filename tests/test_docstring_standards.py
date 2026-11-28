@@ -36,9 +36,9 @@ REPOSITORY_ROOT = Path(__file__).parents[1]
 SCOPE = ("src/dj_hyperview", "tests")
 SKIPPED_PARTS = frozenset({"migrations", "__pycache__"})
 PLACEHOLDER_ARGS = (
-    "monkeypatch: Patches the code under test for this test.",
-    "settings: Django settings overridden by this test.",
-    "caplog: Captures the log records emitted by this test.",
+    "Patches the code under test for this test.",
+    "Django settings overridden by this test.",
+    "Captures the log records emitted by this test.",
 )
 
 Finding = tuple[int, str, str]
@@ -554,7 +554,7 @@ def check_unit(unit: Unit, path: str) -> list[tuple[str, str]]:
             found.extend(
                 ("placeholder_arg", m.group(1))
                 for m in entries(section["lines"])
-                if m.string.strip() in PLACEHOLDER_ARGS
+                if m.string[m.end() :].strip() in PLACEHOLDER_ARGS
             )
         if section["canon"] in ("Returns", "Yields"):
             first_line = next((x for x in section["lines"] if x.strip()), None)
@@ -825,10 +825,9 @@ REPORTED = {
     ),
     "placeholder_arg": (
         D
-        + "def f(monkeypatch: object) -> None:\n"
+        + "def f(monkeypatch: int) -> None:\n"
         + "    '''x.\n\n    Args:\n"
-        + "        monkeypatch: Patches the code under test for this test.\n"
-        + "    '''\n",
+        + "        monkeypatch: Patches the code under test for this test.\n    '''\n",
         "m.py",
     ),
     "exported_private_name": (
