@@ -4,6 +4,12 @@ This page records user-visible release changes, including unpublished attempts.
 
 ## Unreleased
 
+## 0.1.0b5 — 2026-11-28
+
+The package's runtime behavior and schema contract are unchanged from 0.1.0b4: it
+still bundles Hyperview 0.111.0 with corrected revision `r4`. This release collects
+documentation, test and tooling changes.
+
 ### Changed
 
 - Document that the original Hyperview 0.113.0, 0.114.0, 0.115.0 and 0.115.1 XSDs match
@@ -15,6 +21,15 @@ This page records user-visible release changes, including unpublished attempts.
 - Document Django response caching for public, token-free screens, with a tested
   `cache_page` example and explicit representation and invalidation boundaries.
 - Correct the pre-`r4` render range to 23–52 percent.
+- State the Python documentation standards in the contributing guide, and enforce
+  them in the test suite with an AST check over the package, tests and tools.
+- Verify the mobile getting-started guide end to end on the iOS Simulator and the
+  Android emulator, fix the problems that run found, and move it to Hyperview
+  0.115.1.
+- Mirror HyperTodo's component schema in the documentation's example schema.
+- Fix two docstrings in the template loaders (`Yields` sections); no
+  behavior changes.
+- Make two tests independent of the order in which the suite runs them.
 
 ## 0.1.0b4 — 2026-10-20
 

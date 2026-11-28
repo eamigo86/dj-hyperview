@@ -23,10 +23,12 @@ schema, route, and application decision.
 
 ## Release maturity
 
-**0.1.0b4** reduces repeated template compilation, rendered-document validation
-and Admin draft-check work. It retains the security and reliability corrections
-of 0.1.0b3 and the corrected 0.111.0 contract introduced in 0.1.0b2, now using
-bundled schema revision `r4`; 0.1.0b1 began the beta line. Review the
+**0.1.0b5** changes no runtime behavior or schema contract from 0.1.0b4: it adds a
+verified mobile getting-started guide, documentation standards and compatibility
+notes. 0.1.0b4 reduced repeated template compilation, rendered-document validation
+and Admin draft-check work. The package retains the security and reliability
+corrections of 0.1.0b3 and the corrected 0.111.0 contract introduced in 0.1.0b2,
+using bundled schema revision `r4`; 0.1.0b1 began the beta line. Review the
 [beta compatibility policy](api-reference.md#beta-compatibility-policy),
 [verified scope](testing.md#verified-scope) and [roadmap](roadmap.md) before
 adoption. Entries under *Unreleased* in the [changelog](changelog.md) are not part
@@ -36,7 +38,7 @@ of any release. Beta is not universal production proof.
 
 - Python 3.12 through 3.14.
 - Django 5.2 and 6.1.
-- Hyperview markup contract 0.111.0 in 0.1.0b4, b3 and b2; earlier b1 used 0.110.0. See
+- Hyperview markup contract 0.111.0 in 0.1.0b5, b4, b3 and b2; earlier b1 used 0.110.0. See
   [Hyperview compatibility](hyperview-compatibility.md).
 
 dj-hyperview does not ship application screens, runtime application HXML,

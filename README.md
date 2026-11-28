@@ -52,10 +52,12 @@ workflows, and an avatar travels as a base64 form field, not a multipart upload.
 
 ## Release maturity
 
-This documentation covers **0.1.0b4**, which reduces repeated template compilation,
-rendered-document validation and Admin draft-check work. It retains the security
-and reliability corrections of 0.1.0b3 and the corrected Hyperview 0.111.0 contract
-introduced in 0.1.0b2, now with the flatter bundled schema revision `r4`.
+This documentation covers **0.1.0b5**, which changes no runtime behavior or schema
+contract from 0.1.0b4: it adds a verified mobile getting-started guide, documentation
+standards and compatibility notes. 0.1.0b4 reduced repeated template compilation,
+rendered-document validation and Admin draft-check work; the package retains the
+security and reliability corrections of 0.1.0b3 and the corrected Hyperview 0.111.0
+contract introduced in 0.1.0b2, with the flatter bundled schema revision `r4`.
 The earlier 0.1.0b1 release used Hyperview 0.110.0.
 Entries under *Unreleased* in the
 [changelog](https://eamigo86.github.io/dj-hyperview/changelog/) describe changes
@@ -71,9 +73,9 @@ guarantee production suitability.
 - **Tested Python:** 3.12, 3.13, or 3.14
 - **Django:** 5.2 or 6.1
 - **lxml:** 6.1.3 or newer, below 7
-- **Hyperview contract (0.1.0b4):** 0.111.0
+- **Hyperview contract (0.1.0b5):** 0.111.0
 
-Version 0.1.0b4 requires Python 3.12 or newer without an upper bound. CI tests
+Version 0.1.0b5 requires Python 3.12 or newer without an upper bound. CI tests
 Python 3.12 through 3.14; newer interpreters are not yet verified.
 
 ## Installation

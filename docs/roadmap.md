@@ -7,7 +7,8 @@ documented limits, **0.1.0b2** moved validation to the corrected Hyperview
 0.111.0 schema, and **0.1.0b3** hardened security and reliability while preserving
 the SSE protocol. **0.1.0b4** reduces repeated compilation, validation and Admin
 checks, with the same public validation contract and a flatter bundled schema
-revision `r4`. Releases pass the
+revision `r4`. **0.1.0b5** keeps that package behavior and contract, adding
+documentation and test-quality improvements. Releases pass the
 [CI, Codecov and publication gates](release-rollback.md); entries under
 *Unreleased* in the [changelog](changelog.md) are not part of any release.
 

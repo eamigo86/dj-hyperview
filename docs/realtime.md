@@ -5,10 +5,11 @@ without navigating away and back. With the coordinated contextual client, own
 changes stay quiet and a dirty form warns only for relevant remote changes,
 without automatically losing what the user is typing.
 
-This guide targets **0.1.0b4**, retaining the negotiated contextual
+This guide targets **0.1.0b5**, retaining the negotiated contextual
 invalidation contract formalized in b1 and the SSE primitives introduced in a21.
-The render-path improvements do not change the SSE envelope or the publisher
-reliability corrections shipped in b3. See the
+Neither b5 nor the b4 render-path improvements change the SSE envelope or the
+publisher reliability corrections shipped in b3. See the
+[b5 release notes](changelog.md#010b5-2026-11-28),
 [b4 release notes](changelog.md#010b4-2026-10-20),
 [b3 reliability changes](changelog.md#010b3-2026-10-14),
 [compatibility policy](api-reference.md#beta-compatibility-policy) and
@@ -165,7 +166,7 @@ environment, and update that application's reviewed lock through its normal
 workflow:
 
 ```console
-python -m pip install 'dj-hyperview[realtime]==0.1.0b4'
+python -m pip install 'dj-hyperview[realtime]==0.1.0b5'
 ```
 
 Use a source checkout (`python -m pip install -e '/path/to/django-hv[realtime]'`)
