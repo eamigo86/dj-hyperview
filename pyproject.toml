@@ -94,8 +94,7 @@ select = ["E", "F", "I", "UP", "B", "DJ", "D1", "D417", "ANN"]
 ignore = ["ANN401"]
 
 [tool.ruff.lint.per-file-ignores]
-# Documentation and annotation rules skip tools, and migrations are generated.
-"tools/**" = ["D", "ANN"]
+# Migrations are generated.
 "**/migrations/*.py" = ["D"]
 
 [tool.ruff.lint.pydocstyle]

@@ -1,3 +1,5 @@
+"""Check that a source checkout or a built wheel keeps the package boundary."""
+
 from __future__ import annotations
 
 import argparse
@@ -34,7 +36,14 @@ def _schema_resource_violations(
 
 
 def validate_project(root: Path) -> list[str]:
-    """Return package-boundary violations for a source checkout."""
+    """Return package-boundary violations for a source checkout.
+
+    Args:
+        root: Repository root that holds pyproject.toml and src/.
+
+    Returns:
+        One message per violation; an empty list when the checkout is clean.
+    """
     metadata = tomllib.loads((root / "pyproject.toml").read_text())
     violations: list[str] = []
 
@@ -70,7 +79,14 @@ def validate_project(root: Path) -> list[str]:
 
 
 def validate_wheel(path: Path) -> list[str]:
-    """Return package-boundary violations for a wheel archive."""
+    """Return package-boundary violations for a wheel archive.
+
+    Args:
+        path: Wheel file to inspect.
+
+    Returns:
+        One message per violation; an empty list when the wheel is clean.
+    """
     violations: list[str] = []
     with ZipFile(path) as archive:
         names = archive.namelist()
@@ -102,6 +118,14 @@ def validate_wheel(path: Path) -> list[str]:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Validate the wheels named on the command line and print each violation.
+
+    Args:
+        argv: Command-line arguments, or None to read sys.argv.
+
+    Returns:
+        1 when any wheel has a violation, otherwise 0.
+    """
     parser = argparse.ArgumentParser(description="Validate dj-hyperview wheels")
     parser.add_argument("wheels", nargs="+", type=Path)
     args = parser.parse_args(argv)
