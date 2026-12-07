@@ -42,15 +42,15 @@ tarball digest and a SHA-256 for each upstream XSD, and the `r4` manifest holds
 the digests of the corrected entry point and catalog. The test suite verifies
 them; the package does not re-check them at runtime.
 
-## Hyperview 0.113.0 to 0.115.1 clients
+## Hyperview 0.113.0 to 0.116.0 clients
 
 The four original XSDs published with `hyperview@0.113.0`, `hyperview@0.114.0`,
-`hyperview@0.115.0` and `hyperview@0.115.1` are byte-identical to the upstream
-0.111.0 and 0.112.0 files. No new schema asset, corrected `r4` revision, or
-dj-hyperview version is needed for any of these client releases. The 0.114.0,
-0.115.0 and 0.115.1 source changes touch no request header, fragment handling or
-content type that dj-hyperview relies on. This comparison covers the XML contract
-only:
+`hyperview@0.115.0`, `hyperview@0.115.1` and `hyperview@0.116.0` are
+byte-identical to the upstream 0.111.0 and 0.112.0 files. No new schema asset,
+corrected `r4` revision, or dj-hyperview version is needed for any of these client
+releases. The 0.114.0 to 0.116.0 source changes touch no request header, response
+format or content type that dj-hyperview relies on. This comparison covers the XML
+contract only:
 
 - Hyperview 0.113.0 requires React Navigation 7 in the mobile host, and its option
   component now exposes the existing `selected` attribute as an accessibility
@@ -66,6 +66,10 @@ only:
 - Hyperview 0.115.1 changes no dependency. It ignores a `back` request when the
   navigator has no state yet, and no longer fails on such a navigator when it
   handles `close` or records which route opened another.
+- Hyperview 0.116.0 changes no dependency. It compares navigation URLs after
+  resolving them against the entry point, reloads a screen when an updated
+  document changes its `nav-route` `href`, and skips a fragment update whose
+  fallback target has left the current document.
 
 Client navigation and native behavior need their own tests and device acceptance;
 server-side schema validation cannot prove either.
@@ -85,7 +89,7 @@ written against 0.110.0 and is described in
 - The package never runs the Hyperview client, so schema acceptance does not prove
   that a native component, behavior or route exists in your app.
 - The repository records bundled provenance for Hyperview 0.110.0 and 0.111.0
-  only. The 0.113.0 to 0.115.1 comparison above does not bundle new files or
+  only. The 0.113.0 to 0.116.0 comparison above does not bundle new files or
   establish a blanket compatibility range for future releases.
 - The reference mobile matrix in [Mobile Getting Started](mobile-getting-started.md)
   is the matrix HyperTodo 1.3.3 runs in CI, an example and not a compatibility

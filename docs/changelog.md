@@ -4,6 +4,12 @@ This page records user-visible release changes, including unpublished attempts.
 
 ## Unreleased
 
+### Changed
+
+- Document that the original Hyperview 0.116.0 XSDs also match the 0.111.0/0.112.0
+  files and that 0.116.0 changes no dependency; the active corrected `r4`
+  validation contract and package version remain unchanged.
+
 ## 0.1.0b5 — 2026-11-28
 
 The package's runtime behavior and schema contract are unchanged from 0.1.0b4: it
